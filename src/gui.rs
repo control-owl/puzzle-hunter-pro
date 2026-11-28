@@ -1404,7 +1404,7 @@ impl eframe::App for KeyHunterApp {
                   ui.separator();
                   ui.label(egui::RichText::new(format!("Checked  {}", format_count(state.total_checked))).color(COL_ACCENT));
                   ui.separator();
-                  ui.label(egui::RichText::new(format!("Progress  {:.6}%", state.progress)).color(COL_ACCENT));
+                  ui.label(egui::RichText::new(format!("Progress  {:.10}%", state.progress)).color(COL_ACCENT));
                   ui.separator();
                   ui.label(egui::RichText::new(format!("Time  {}", state.elapsed)).color(COL_ACCENT));
                   ui.separator();
