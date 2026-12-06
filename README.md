@@ -39,6 +39,7 @@ PHP carries a large private family of CUDA kernels written specifically for sequ
 - Projective forms (AddG lazy, XZ batch, Z-factor batch, X-only, Baby-step variants, restricted/lattice GLV paths)
 - Jacobian forms (baseline, Co-Z / Meloni, Karatsuba field mul, linear and endomorphism GLV variants)
 - Chudnovsky variants
+- Aranha & Barreto
 - XYZZ
 - XZ differential (x-only style)
 
