@@ -431,7 +431,7 @@ fn install_tray_wake_handlers() {
     tray_wake_ui();
   })));
 
-  MenuEvent::set_event_handler(Some(Box::new(|event| {
+  MenuEvent::set_event_handler(Some(Arc::new(|event| {
     if let Ok(mut q) = PENDING_MENU_EVENTS.lock() {
       q.push_back(event);
     }
@@ -1171,22 +1171,22 @@ impl eframe::App for KeyHunterApp {
 
                         ui.separator();
 
-                        if !self.registry.sizes_for(KernelType::Xyzz).is_empty()
-                          && ui
-                            .selectable_value(&mut self.kernel.kernel_type, KernelType::Xyzz, KernelType::Xyzz.display_name())
-                            .changed()
-                        {
-                          self.on_kernel_type_changed();
+                        for &ty in &[KernelType::Xyzz, KernelType::XzDifferential] {
+                          if !self.registry.sizes_for(ty).is_empty()
+                            && ui.selectable_value(&mut self.kernel.kernel_type, ty, ty.display_name()).changed()
+                          {
+                            self.on_kernel_type_changed();
+                          }
                         }
 
                         ui.separator();
 
-                        if !self.registry.sizes_for(KernelType::XzDifferential).is_empty()
+                        if !self.registry.sizes_for(KernelType::AranhaBarreto).is_empty()
                           && ui
                             .selectable_value(
                               &mut self.kernel.kernel_type,
-                              KernelType::XzDifferential,
-                              KernelType::XzDifferential.display_name(),
+                              KernelType::AranhaBarreto,
+                              KernelType::AranhaBarreto.display_name(),
                             )
                             .changed()
                         {

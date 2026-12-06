@@ -1604,8 +1604,9 @@ pub enum KernelType {
   ProjectiveZFactorBatch,
 
   Xyzz,
-
   XzDifferential,
+
+  AranhaBarreto,
 
   Test,
   Demo,
@@ -1629,6 +1630,7 @@ impl KernelType {
     KernelType::ProjectiveBaby,
     KernelType::Xyzz,
     KernelType::XzDifferential,
+    KernelType::AranhaBarreto,
     KernelType::Test,
     KernelType::Demo,
   ];
@@ -1653,8 +1655,9 @@ impl KernelType {
       Self::ProjectiveZFactorBatch => "projective_zfactor_batch",
 
       Self::Xyzz => "xyzz",
-
       Self::XzDifferential => "xz_differential",
+
+      Self::AranhaBarreto => "aranha_barreto",
 
       Self::Test => "test",
       Self::Demo => "demo",
@@ -1681,8 +1684,9 @@ impl KernelType {
       Self::ProjectiveZFactorBatch => "kernel-projective_zfactor_batch",
 
       Self::Xyzz => "kernel-xyzz",
-
       Self::XzDifferential => "kernel-xz_differential",
+
+      Self::AranhaBarreto => "kernel-aranha_barreto",
 
       Self::Test => "kernel-test",
       Self::Demo => "kernel-demo",
@@ -1709,8 +1713,9 @@ impl KernelType {
       Self::ProjectiveBaby => "Projective + small BSGS",
 
       Self::Xyzz => "XYZZ",
-
       Self::XzDifferential => "XZ differential",
+
+      Self::AranhaBarreto => "Aaranha Barreto",
 
       Self::Test => "Test",
       Self::Demo => "Demo",
@@ -1737,8 +1742,9 @@ impl KernelType {
       "projective_zfactor_batch" | "kernel-projective_zfactor_batch" => Some(Self::ProjectiveZFactorBatch),
 
       "xyzz" | "kernel-xyzz" => Some(Self::Xyzz),
-
       "xz_differential" | "kernel-xz_differential" => Some(Self::XzDifferential),
+
+      "aranha_barreto" | "kernel-aranha_barreto" => Some(Self::AranhaBarreto),
 
       "test" | "kernel-test" => Some(Self::Test),
       "demo" | "kernel-demo" => Some(Self::Demo),
